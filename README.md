@@ -97,9 +97,6 @@
 ---
 
 ## Connect With Me
-
-📧 Email: nimavaghani2@gmail.com
-
 💼 LinkedIn: linkedin.com/in/aesha-vaghani
 
 🐙 GitHub: github.com/aeshavaghani
