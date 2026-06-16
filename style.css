@@ -2113,53 +2113,90 @@ a:hover {
     .contact-form-cyber {
         padding: 2.5rem;
     }
+    
+    .explorer-content {
+        padding: 2rem 2rem;
+    }
 }
 
 @media (max-width: 768px) {
+    /* Hide global header in manual explorer mode on mobile to avoid overlap & reclaim space */
+    body.explorer-active .app-header {
+        display: none !important;
+    }
+    
+    body.explorer-active .explorer-nav {
+        top: 1rem !important;
+        left: 1rem !important;
+        right: 1rem !important;
+    }
+    
+    body.explorer-active .explorer-wrapper {
+        padding-top: 5.5rem !important;
+    }
+
     .control-panel .btn-text {
         display: none;
     }
     
+    .scene-content {
+        padding: 5rem 1.5rem 6rem 1.5rem;
+    }
+    
+    /* Proportional Laptop Mockups scaling */
     .glowing-laptop {
         width: 100%;
         max-width: 480px;
-        height: 320px;
+        height: auto;
+        aspect-ratio: 720 / 450;
     }
     
     .laptop-screen {
-        height: 280px;
+        height: 88.88%;
         border-width: 8px;
-    }
-    
-    .main-title {
-        font-size: 2.25rem;
-    }
-    
-    .sub-title {
-        font-size: 1rem;
+        padding: 0.75rem;
     }
     
     .laptop-base {
-        width: calc(100% + 40px);
-        left: -20px;
-        height: 18px;
+        position: absolute;
+        bottom: 0px;
+        left: -6.94%;
+        width: 113.88%;
+        height: 5.55%;
+        border-bottom-width: 3px;
+        border-radius: 0 0 10px 10px;
     }
     
     .laptop-keyboard {
-        width: calc(100% - 40px);
-        left: 20px;
+        position: absolute;
+        top: 8%;
+        left: 6.09%;
+        width: 87.8%;
+        height: 32%;
+        border-radius: 2px;
     }
     
     .laptop-trackpad {
-        left: calc(50% - 30px);
-        width: 60px;
-        height: 6px;
+        position: absolute;
+        bottom: 8%;
+        left: 43.9%;
+        width: 12.2%;
+        height: 40%;
     }
     
+    /* Device Frame scaling overrides */
     .device-frame {
         width: 100%;
-        max-width: 600px;
+        max-width: 500px;
+        height: 300px;
+    }
+    .device-frame.tablet {
+        width: 400px;
         height: 360px;
+    }
+    .device-frame.mobile {
+        width: 260px;
+        height: 400px;
     }
     
     .projects-showcase-grid {
@@ -2184,15 +2221,35 @@ a:hover {
         padding: 1.5rem 1rem;
     }
     
+    /* Proportional Outro Laptop scale overrides */
     .outro-mockup-laptop {
         width: 100%;
         max-width: 500px;
-        height: 340px;
+        height: auto;
+        aspect-ratio: 760 / 480;
     }
     
     .laptop-screen-outer {
-        height: 300px;
+        height: 91.66%;
         border-width: 8px;
+        padding: 0.75rem;
+    }
+
+    .laptop-hinge {
+        position: absolute;
+        bottom: 7.91%;
+        left: 5.26%;
+        width: 89.47%;
+        height: 1.25%;
+    }
+    
+    .laptop-bottom-bezel {
+        position: absolute;
+        bottom: 3.125%;
+        left: -5.26%;
+        width: 110.52%;
+        height: 5.2%;
+        border-radius: 0 0 10px 10px;
     }
     
     .outro-name {
@@ -2217,23 +2274,60 @@ a:hover {
         font-size: 0.75rem;
     }
     
+    .explorer-content {
+        padding: 1.5rem 1.5rem;
+    }
+    
     .skills-explorer-grid {
         grid-template-columns: 1fr;
         gap: 2rem;
+    }
+    
+    .skills-category-card {
+        padding: 1.5rem;
     }
     
     .explorer-projects-grid {
         grid-template-columns: 1fr;
     }
     
+    .project-detailed-card {
+        padding: 1.5rem;
+    }
+    
     .big-heading {
         font-size: 2.25rem;
+    }
+    
+    .profile-quick-stats {
+        gap: 1.5rem;
     }
 }
 
 @media (max-width: 480px) {
     .app-header {
-        padding: 1rem 1.5rem;
+        padding: 0.75rem 1rem !important;
+    }
+    
+    .logo {
+        font-size: 1.2rem !important;
+    }
+    
+    .ctrl-btn {
+        padding: 0.4rem 0.8rem !important;
+        font-size: 0.75rem !important;
+    }
+    
+    .scene-content {
+        padding: 4.5rem 1rem 5.5rem 1rem;
+    }
+    
+    .main-title {
+        font-size: 1.8rem;
+    }
+    
+    .sub-title {
+        font-size: 0.9rem;
     }
     
     .cinematic-hud {
@@ -2258,4 +2352,121 @@ a:hover {
     .nav-links {
         display: none; /* Hide header links in mobile explorer nav */
     }
+    
+    /* Mobile-specific device simulator bounds */
+    .device-frame {
+        width: 100%;
+        max-width: 300px;
+        height: 200px;
+    }
+    .device-frame.tablet {
+        width: 240px;
+        height: 280px;
+    }
+    .device-frame.mobile {
+        width: 180px;
+        height: 300px;
+        border-radius: 20px;
+    }
+    
+    /* Project cards auto height */
+    .glass-project-card {
+        height: auto !important;
+        min-height: 280px;
+    }
+    .card-inner {
+        padding: 1.25rem;
+    }
+    .card-desc {
+        margin-bottom: 1rem;
+    }
+    
+    /* Mobile-optimized metrics panel */
+    .dashboard-metric-row {
+        gap: 0.5rem;
+    }
+    .metric-card {
+        padding: 0.5rem;
+    }
+    .metric-val {
+        font-size: 1.15rem;
+    }
+    .metric-lbl {
+        font-size: 0.6rem;
+    }
+    
+    .neon-terminal-box {
+        height: 240px;
+    }
+    .terminal-body-code {
+        padding: 1rem;
+        font-size: 0.75rem;
+    }
+    
+    /* Outro typography & CTA adjustments */
+    .outro-name {
+        font-size: 1.8rem;
+    }
+    .outro-subtitle {
+        font-size: 0.9rem;
+    }
+    .badge-opportunities {
+        padding: 0.3rem 0.9rem;
+        font-size: 0.75rem;
+        margin-bottom: 1.25rem;
+    }
+    .outro-actions {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+    }
+    .outro-actions button, .outro-actions a {
+        width: 100%;
+        max-width: 240px;
+        padding: 0.6rem 1rem;
+        font-size: 0.75rem;
+        text-align: center;
+    }
+    
+    /* Explorer page optimizations */
+    .explorer-content {
+        padding: 1rem 1rem;
+    }
+    .big-heading {
+        font-size: 1.75rem;
+    }
+    .body-lead {
+        font-size: 0.95rem;
+        margin-bottom: 2rem;
+    }
+    .profile-quick-stats {
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: space-between;
+    }
+    .quick-stat {
+        width: calc(50% - 0.5rem);
+    }
+    
+    .contact-details-side {
+        padding: 1.5rem;
+    }
+    .contact-form-cyber {
+        padding: 1.5rem;
+    }
+    .contact-details-side h2 {
+        font-size: 1.75rem;
+        margin-bottom: 1rem;
+    }
+    .contact-details-side p {
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* Code Snippet Box wrapping prevention */
+.avatar-neon-frame pre {
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
 }
